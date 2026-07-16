@@ -85,3 +85,11 @@ test('页面包含计时器核心控件和状态播报', async () => {
     /<script[^>]+type=["']module["'][^>]+src=["']\.\/app\.js["']/,
   );
 });
+
+test('样式包含主题令牌和无障碍响应规则', async () => {
+  const css = await readFile(new URL('../styles.css', import.meta.url), 'utf8');
+  assert.match(css, /--color-primary:/);
+  assert.match(css, /:focus-visible/);
+  assert.match(css, /prefers-reduced-motion:\s*reduce/);
+  assert.match(css, /@media\s*\(max-width:/);
+});
