@@ -14,7 +14,9 @@ export function createTimer(phase = 'focus') {
 }
 
 export const start = (state) => ({ ...state, running: true });
+
 export const pause = (state) => ({ ...state, running: false });
+
 export const reset = (state) => createTimer(state.phase);
 
 export function tick(state) {
@@ -41,7 +43,7 @@ export function tick(state) {
 
 export function formatTime(seconds) {
   const safeSeconds = Math.max(0, Math.floor(seconds));
-  const minutes = String(Math.floor(safeSeconds / 60)).padStart(2, '0');
-  const remainingSeconds = String(safeSeconds % 60).padStart(2, '0');
-  return `${minutes}:${remainingSeconds}`;
+  const minutes = Math.floor(safeSeconds / 60);
+  const remainder = safeSeconds % 60;
+  return `${String(minutes).padStart(2, '0')}:${String(remainder).padStart(2, '0')}`;
 }
