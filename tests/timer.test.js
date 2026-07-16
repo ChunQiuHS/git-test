@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import {
   createTimer,
   start,
@@ -60,4 +61,27 @@ test('休息结束后返回专注且不报告专注完成', () => {
   assert.equal(result.state.phase, 'focus');
   assert.equal(result.state.remainingSeconds, DURATIONS.focus);
   assert.equal(result.completedFocus, false);
+});
+
+test('页面包含计时器核心控件和状态播报', async () => {
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const requiredIds = [
+    'timer-display',
+    'progress-ring',
+    'start-button',
+    'pause-button',
+    'reset-button',
+    'focus-count',
+    'status-message',
+  ];
+
+  for (const id of requiredIds) {
+    assert.match(html, new RegExp(`id=["']${id}["']`));
+  }
+
+  assert.match(html, /aria-live=["']polite["']/);
+  assert.match(
+    html,
+    /<script[^>]+type=["']module["'][^>]+src=["']\.\/app\.js["']/,
+  );
 });
